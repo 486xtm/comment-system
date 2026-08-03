@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: blotato_comments
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d blotato_comments"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - blotato_comments_pg:/var/lib/postgresql/data
+
+volumes:
+  blotato_comments_pg:
